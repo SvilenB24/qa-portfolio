@@ -1,0 +1,60 @@
+name: Newman API Tests
+
+# This file lives at the repository root on purpose. GitHub Actions only runs
+# workflows from .github/workflows/ at the root — a copy inside a project
+# subfolder is configuration that never executes.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'api-testing-postman/**'
+      - '.github/workflows/newman.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'api-testing-postman/**'
+      - '.github/workflows/newman.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api-testing-postman
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Pinned: newman crashes on Node 22 (object-hash cannot hash an
+          # async function), so do not bump this without re-running the suite.
+          node-version: '20'
+
+      - run: npm install -g newman
+
+      # Environment files are not committed — they are where credentials and
+      # tokens end up, since the Login request writes the bearer token straight
+      # into the active environment. The variables are passed in explicitly
+      # instead. username / password come from repository secrets, falling back
+      # to the test credentials DummyJSON publishes at https://dummyjson.com/docs/auth
+      # so the suite also runs on a fresh fork with no secrets configured.
+      - name: Run the collection
+        env:
+          DJ_USERNAME: ${{ secrets.DUMMYJSON_USERNAME }}
+          DJ_PASSWORD: ${{ secrets.DUMMYJSON_PASSWORD }}
+        run: |
+          newman run collections/dummyjson.postman_collection.json \
+            --env-var baseUrl=https://dummyjson.com \
+            --env-var username="${DJ_USERNAME:-emilys}" \
+            --env-var password="${DJ_PASSWORD:-emilyspass}" \
+            --reporters cli,json \
+            --reporter-json-export newman-report.json
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: api-testing-postman/newman-report.json
