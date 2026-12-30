@@ -1,8 +1,8 @@
 name: Newman API Tests
 
-# Lives at the repository root on purpose: GitHub Actions only reads
-# .github/workflows/ from the root. A workflow inside a project subfolder
-# is never executed.
+# This file lives at the repository root on purpose. GitHub Actions only runs
+# workflows from .github/workflows/ at the root — a copy inside a project
+# subfolder is configuration that never executes.
 
 on:
   push:
@@ -29,56 +29,31 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
+          # Pinned: newman crashes on Node 22 (object-hash cannot hash an
+          # async function), so do not bump this without re-running the suite.
           node-version: '20'
 
-      - name: Install Newman
-        run: npm install -g newman
+      - run: npm install -g newman
 
-      # Postman environment files are gitignored because they can hold tokens.
-      # The CI environment is therefore built at runtime from repository
-      # secrets, with a fallback to DummyJSON's public demo user so the suite
-      # also runs on a fresh fork with no secrets configured.
-      - name: Build Postman environment
+      # Environment files are not committed — they are where credentials and
+      # tokens end up, since the Login request writes the bearer token straight
+      # into the active environment. The variables are passed in explicitly
+      # instead. username / password come from repository secrets, falling back
+      # to the test credentials DummyJSON publishes at https://dummyjson.com/docs/auth
+      # so the suite also runs on a fresh fork with no secrets configured.
+      - name: Run the collection
         env:
-          BASE_URL: ${{ vars.DUMMYJSON_BASE_URL }}
           DJ_USERNAME: ${{ secrets.DUMMYJSON_USERNAME }}
           DJ_PASSWORD: ${{ secrets.DUMMYJSON_PASSWORD }}
         run: |
-          mkdir -p environments
-          python3 - <<'PY'
-          import json, os, pathlib
-
-          values = {
-              "baseUrl":  os.environ.get("BASE_URL")    or "https://dummyjson.com",
-              "username": os.environ.get("DJ_USERNAME") or "emilys",
-              "password": os.environ.get("DJ_PASSWORD") or "emilyspass",
-              "accessToken": "",
-          }
-
-          environment = {
-              "id": "ci-generated",
-              "name": "dummyjson-ci",
-              "values": [
-                  {"key": key, "value": value, "enabled": True}
-                  for key, value in values.items()
-              ],
-              "_postman_variable_scope": "environment",
-          }
-
-          target = pathlib.Path("environments/ci.postman_environment.json")
-          target.write_text(json.dumps(environment, indent=2))
-          print("wrote", target)
-          PY
-
-      - name: Run collection
-        run: |
           newman run collections/dummyjson.postman_collection.json \
-            -e environments/ci.postman_environment.json \
+            --env-var baseUrl=https://dummyjson.com \
+            --env-var username="${DJ_USERNAME:-emilys}" \
+            --env-var password="${DJ_PASSWORD:-emilyspass}" \
             --reporters cli,json \
             --reporter-json-export newman-report.json
 
-      - name: Upload report
-        if: always()
+      - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: newman-report
