@@ -1,0 +1,85 @@
+name: Newman API Tests
+
+# Lives at the repository root on purpose: GitHub Actions only reads
+# .github/workflows/ from the root. A workflow inside a project subfolder
+# is never executed.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'api-testing-postman/**'
+      - '.github/workflows/newman.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'api-testing-postman/**'
+      - '.github/workflows/newman.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api-testing-postman
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Newman
+        run: npm install -g newman
+
+      # Postman environment files are gitignored because they can hold tokens.
+      # The CI environment is therefore built at runtime from repository
+      # secrets, with a fallback to DummyJSON's public demo user so the suite
+      # also runs on a fresh fork with no secrets configured.
+      - name: Build Postman environment
+        env:
+          BASE_URL: ${{ vars.DUMMYJSON_BASE_URL }}
+          DJ_USERNAME: ${{ secrets.DUMMYJSON_USERNAME }}
+          DJ_PASSWORD: ${{ secrets.DUMMYJSON_PASSWORD }}
+        run: |
+          mkdir -p environments
+          python3 - <<'PY'
+          import json, os, pathlib
+
+          values = {
+              "baseUrl":  os.environ.get("BASE_URL")    or "https://dummyjson.com",
+              "username": os.environ.get("DJ_USERNAME") or "emilys",
+              "password": os.environ.get("DJ_PASSWORD") or "emilyspass",
+              "accessToken": "",
+          }
+
+          environment = {
+              "id": "ci-generated",
+              "name": "dummyjson-ci",
+              "values": [
+                  {"key": key, "value": value, "enabled": True}
+                  for key, value in values.items()
+              ],
+              "_postman_variable_scope": "environment",
+          }
+
+          target = pathlib.Path("environments/ci.postman_environment.json")
+          target.write_text(json.dumps(environment, indent=2))
+          print("wrote", target)
+          PY
+
+      - name: Run collection
+        run: |
+          newman run collections/dummyjson.postman_collection.json \
+            -e environments/ci.postman_environment.json \
+            --reporters cli,json \
+            --reporter-json-export newman-report.json
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: api-testing-postman/newman-report.json
