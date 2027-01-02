@@ -8,12 +8,12 @@ on:
   push:
     branches: [main]
     paths:
-      - 'api-testing-postman/**'
+      - 'testing/api-postman-ci/**'
       - '.github/workflows/newman.yml'
   pull_request:
     branches: [main]
     paths:
-      - 'api-testing-postman/**'
+      - 'testing/api-postman-ci/**'
       - '.github/workflows/newman.yml'
   workflow_dispatch:
 
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: api-testing-postman
+        working-directory: testing/api-postman-ci
 
     steps:
       - uses: actions/checkout@v4
@@ -57,4 +57,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: newman-report
-          path: api-testing-postman/newman-report.json
+          path: testing/api-postman-ci/newman-report.json
