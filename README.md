@@ -20,7 +20,7 @@ company considering me is straightforward:
 I am **also** applying for regular junior QA automation roles, in the Netherlands
 and remote. The placement route simply costs an employer less to try.
 
-📧 Reachable through the email on my [CV](./cv/Svilen-Borisov-CV.pdf), or here on GitHub.
+📧 **svilen.b.borisov@gmail.com** · also reachable here on GitHub.
 
 ---
 
@@ -53,6 +53,7 @@ written down.
 | **Test design** | [Nine test cases](./testing/test-design) built with Equivalence Partitioning and Boundary Value Analysis, executed in Jira, with a screenshot per case. |
 | **Exploratory testing** | [An SBTM session](./testing/exploratory) — charter-driven and time-boxed, 25 defects with severity triage and a written debrief. |
 | **SQL** | [Data validation for testers](./sql/data-validation.md) — the query patterns a tester actually needs, each with the question it answers. Plus [HR database queries](./sql/hr-queries) and [worked exercises](./sql/exercises.md). |
+| **UI automation** | [Selenium + Java on the Page Object Model](./testing/selenium-exam) — storefront registration and admin login, with TestNG and Maven. A [second suite](./testing/selenium-navigation) covers admin navigation. Both written during the course in February 2026. |
 | **Java / OOP** | [Four runnable projects](./java). These are programming exercises, not QA artefacts, and are here to show the language rather than testing skill. |
 
 **Working on next:** finishing SQL, ISTQB Foundation Level, then Playwright.
@@ -64,13 +65,14 @@ written down.
 ```
 cv/                  the CV, as a PDF
 learning-journal/    how I got here, month by month, and every assessment score
-testing/             the QA work — API suites, bug reports, test design, exploratory
+testing/             the QA work — API suites, Selenium automation, bug reports,
+                     test design, exploratory
 sql/                 data-validation patterns, HR database queries, worked exercises
 java/                four OOP projects: banking, library, user management, notepad
 .github/             the CI workflow, and a script that audits this repo against itself
 ```
 
-Every folder has its own README. Nothing here links to a page that does not exist —
+Every project folder has its own README. Nothing here links to a page that does not exist —
 [`.github/audit.py`](./.github/audit.py) checks that, along with the counted claims
 and whether any credential has been committed.
 
@@ -86,13 +88,6 @@ and whether any credential has been committed.
 - **Java OOP** — encapsulation, inheritance, polymorphism, abstraction, collections, exceptions
 - **Automation / CI** — Newman, GitHub Actions
 - **Tools** — Postman, Jira, Git and GitHub, DBeaver / MySQL, Linux
-
-## Other repositories
-
-- [**SeleniumExam**](https://github.com/SvilenB24/SeleniumExam) — end-to-end Selenium suite in Java with the Page Object pattern, TestNG and Maven
-- [**Selenium-Test**](https://github.com/SvilenB24/Selenium-Test) — Selenium exercises from the same programme
-
----
 
 ## On AI assistance
 

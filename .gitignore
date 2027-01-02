@@ -7,3 +7,6 @@ secrets.local.md
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# Maven build output
+target/
