@@ -3,7 +3,7 @@
 Manual test design, exploratory testing, bug reporting, API test automation and CI.
 Every folder is a self-contained project with its own README.
 
-📄 **[CV (PDF)](./cv/Svilen-Borisov-CV.pdf)** · 📓 **[How this was built, and when](./learning-journal/README.md)**
+📄 **[CV (PDF)](./cv/Svilen-Borisov-CV.pdf)** · 📓 **[Learning journal — month by month, October 2025 onward](./learning-journal/README.md)** · 📊 **[Assessments](./learning-journal/assessments.md)**
 
 ---
 
