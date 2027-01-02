@@ -1,95 +1,153 @@
-# Learning Journal
+# How I got here
 
-How this portfolio was built, and when. Every date below is verifiable against course
-platform records, homework submitted to and answered by the lecturers, or commit
-history — none of it is reconstructed from memory.
+A portfolio shows what someone can do today. It does not show how long they have
+been at it, or what it cost. This page does.
 
-> This is the appendix, not the product. If you are evaluating me for a role, the
-> [portfolio README](../README.md) is the 45-second version.
+If you are evaluating me for a role, the [portfolio README](../README.md) is the
+45-second version. This is the longer answer to "why should we take a chance on
+someone with no commercial QA experience?"
 
-**Contents:** [month by month](#month-by-month) · [assessments](./assessments.md) ·
-[what each module covered](#what-each-module-covered)
-
----
-
-## Month by month
-
-### 2025
-
-| | |
-|---|---|
-| **October** | Enrolled in *QA Complete*, a seven-month programme at Pragmatic IT Learning & Outsourcing Center. First module, **Relational Databases**, started 28 October: database foundations, MySQL and DBeaver set up locally against a normalised HR schema. |
-| **November** | SQL — basic SELECT, aggregations and functions, querying multiple tables, DML and DDL. Three homework sets written: filtering and pattern matching, grouping with `HAVING` and date functions, and multi-table joins including anti-joins for orphaned records. |
-| **December** | SQL module closed with a database test on 1 December. **Core Java** began the next day: primitive types, control flow, loops, classes, fields and methods, constructors, strings and arrays, inheritance. |
-
-### 2026
-
-| | |
-|---|---|
-| **January** | Java continued — encapsulation and access modifiers, abstraction, polymorphism, generic types and collections, exceptions. Module closed with a final test on 25 January. **Selenium WebDriver** began on 27 January with selectors and locating elements. |
-| **February** | Selenium — the WebDriver API, controlling test flow with TestNG, a practice project, the **Page Object Model**, and version control with Git. Homework submitted to the lecturer on the 7th, 13th and 21st and returned with feedback, including the note to prefer explicit waits over `sleep` — a habit that stuck. |
-| **March** | Selenium closed on 2 March with a final task. **Linux** began on 10 March: the kernel and navigation, text tools, pipes and redirects, file editing, processes, permissions and user management. Homework submitted on the 14th and the 27th. |
-| **April** | Linux finished on 13 April — networking and services, bash scripting, scheduled tasks. A bash homework submitted on 4 April. The **Software Testing** module began on 14 April. |
-| **May** | Software Testing — the QA theory module: test design, test cases, bug management, exploratory testing, web and API testing, non-functional and mobile. The programme completed at the end of the month. |
-| **June** | Certificate issued on 1 June. Portfolio work began: two API testing suites in Postman, test cases designed with EP and BVA and executed in Jira, seven written bug reports, a time-boxed exploratory session, and SQL data-validation queries. |
-| **July** | Four Java OOP projects — banking, library, user management and a notepad with a password-protection pattern. |
-| **November** | Took an external assessment and scored poorly. That result prompted a decision: rebuild the fundamentals deliberately and **measure** rather than assume. Structured review of testing fundamentals began, one topic at a time, each closing only on written production from scratch. |
-| **December** | Testing fundamentals completed — 16 topics across the ISTQB syllabus. Written assessment: **63%**, against a 29% baseline taken before the review began. ISTQB preparation followed: four practice papers, ending at **92%** on a full-length 60-question paper. SQL rebuild started. |
-
-### 2027
-
-| | |
-|---|---|
-| **January** | SQL in depth — clause execution order, `WHERE` versus `HAVING`, the `GROUP BY` rule, join types and their traps, `LEFT JOIN` with `IS NULL`, and subqueries including correlated ones. Practised against my own November 2025 homework, which turned out to already contain much of it. |
+**Contents:** [the long version](#the-long-version) · [where I am now](#where-i-am-now) ·
+[assessments](./assessments.md)
 
 ---
 
-## What each module covered
+## The long version
 
-### Testing fundamentals — 16 topics
-Error, defect and failure · the seven testing principles and the test process ·
-test levels (component, integration, system, acceptance) · test types, smoke,
-sanity, regression and re-testing · SDLC models, Agile and shift-left · static
-testing, review types and roles · **equivalence partitioning and boundary value
-analysis** · decision tables · state transition testing · white-box coverage
-(statement and branch) · risk-based testing, severity versus priority, entry and
-exit criteria · test plans, defect lifecycle, traceability and estimation ·
-test tools and what is worth automating · test environments (OTAP) and test data
-management under GDPR · browser developer tools for investigating a defect ·
-flaky tests, the test pyramid and traceability matrices.
+### 2017 – 2021 · University of Economics, Varna — BSc Informatics and Computer Science, 240 ECTS
 
-### ISTQB CTFL preparation
-Chapter-by-chapter review with active recall, then four practice papers under exam
-conditions with a full review of every wrong answer. Results are in
-**[assessments.md](./assessments.md)**.
+Four years: object-oriented programming in Java, **databases and database
+administration** in SQL and MySQL, operating systems including UNIX and Linux,
+computer networks including the Cisco curriculum, web and server-side
+technologies, software engineering and the SDLC, data structures and algorithms,
+cloud technologies.
 
-### SQL
-Rebuilt rather than introduced. Clause execution order, filtering rows versus
-filtering groups, the `GROUP BY` rule, aggregate functions, all four join types,
-the traps around `COUNT(*)` versus `COUNT(column)` after a `LEFT JOIN`, anti-joins
-with `IS NULL`, and subqueries — scalar, list and correlated — including why
-`NOT IN` silently returns nothing when the list contains a `NULL`.
+I worked through most of it. Nobody was funding my studies, so studying and
+earning happened at the same time — which is harder than either on its own, and
+harder still at eighteen, when you are not yet certain this is what you want to
+spend your life on.
+
+### 2019 · First certificates, while still at university
+
+SoftUni — **Programming Basics with JavaScript** (exam passed, grade 6.00) and
+**Web Fundamentals HTML5**. Paid for out of what I was earning.
+
+### 2019 – 2021 · Sitel, Varna — the part that pointed me at QA
+
+An English-language account supporting restaurants and customers for Just Eat,
+then a move to menu production: entering and structuring restaurant menus
+directly in the server back end so they rendered correctly for the customer.
+
+Both the calls and the published menus went through internal QA. **That is where I
+first saw quality assurance done as a job, and decided I wanted it.** The project
+closed before I could move across.
+
+### 2021 – 2023 · Working, and paying for the next step
+
+Courier and delivery work. Not a detour from a plan — it was how the plan got
+funded.
+
+### 2023 · Four more courses, all examined, while working full time
+
+| Course | Credits | Result |
+|---|---|---|
+| **QA Fundamentals and Manual Testing** · SoftUni | 9 | exam passed, grade 6.00 — *"excellent work"* |
+| **Programming Fundamentals and Unit Testing** · SoftUni | 12 | exam passed |
+| Software Technologies · SoftUni | 3 | exam passed, grade 6.00 |
+| QA Basics · SoftUni | 3 | exam passed, grade 6.00 |
+
+Evenings and weekends, around delivery shifts, paid for myself. **This is the year
+the QA intent stopped being an idea.**
+
+### 2023 – 2025 · The Netherlands
+
+Six months in the United Kingdom, then a move to the Netherlands in early 2025 and
+warehouse work in Breda. Relocating takes a year out of anyone's plans.
+
+### October 2025 – May 2026 · *QA Complete* — seven months, while working full time
+
+Pragmatic IT Learning & Outsourcing Center, Sofia. Five modules: **Relational
+Databases, Core Java, Selenium WebDriver, Linux, Software Testing.**
+
+Not a first encounter with any of it — I had studied databases, Java and Linux at
+university four years earlier. It was the structured rebuild of material I had
+learned once and then spent four years not using, plus the parts university does
+not teach: test design, bug reporting, Page Object Model, BDD.
+
+Homework went to the module lecturers and came back reviewed. One reply, on a
+Linux assignment: *"you grasp the material more than excellently."*
+
+### June – July 2026 · Building the portfolio
+
+Two API suites in Postman with one real defect found and root-caused, test cases
+designed with EP and BVA and executed in Jira, seven written bug reports, a
+time-boxed exploratory session, SQL data-validation queries, and four Java OOP
+projects. All of it is in this repository.
 
 ---
 
-## Method
+## Where I am now
 
-Topics close on written production from scratch, not on verbal recall. That
-distinction turned out to matter: verbal answers were running at 3/3 while the
-first written assessment came back at 29%.
+### November 2026 onward · Structured self-study, measured
 
-Weak areas are closed with exercises rather than more reading, and recurring
-mistakes get a written check rather than another round of drilling — the same way
+After the course I went back over everything with an AI tutor, lesson by lesson,
+because a certificate of participation is not proof that the knowledge stuck.
+A written assessment early on came back at 29% — good reason to rebuild properly
+rather than assume.
+
+The curriculum is my own, built on the Pragmatic course material and extended
+with what the job market actually asks for that the course did not cover:
+**Playwright, TypeScript, API automation, CI.** Nine modules, ending in a real QA
+project rather than another exercise.
+
+Every topic closes only on written production from scratch, and every recurring
+mistake gets a written check rather than another round of drilling — the same way
 a defect gets a regression test rather than a promise to be more careful.
+
+### Progress
+
+```
+1  Testing fundamentals (ISTQB core)   ██████████  done
+2  ISTQB CTFL preparation              ██████████  done — exam pending, by choice
+3  SQL                                 ████░░░░░░  in progress
+4  Java consolidation                  ░░░░░░░░░░
+5  Git & GitHub                        ░░░░░░░░░░
+6  Selenium + Java                     ░░░░░░░░░░
+7  API testing                         ░░░░░░░░░░
+8  Playwright + TypeScript             ░░░░░░░░░░
+9  A real QA project, and applying     ░░░░░░░░░░
+```
+
+Measured results are on the **[assessments page](./assessments.md)**: the module
+assessment went from a 29% baseline to 63%, and ISTQB practice papers from 75% to
+92% on comparable papers. The exam itself is scheduled on readiness, not on a date.
+
+---
+
+## What this adds up to
+
+I am thirty. I graduated in informatics in 2021, earned examined certificates in
+2019 and 2023 while working to pay for them, saw QA from the inside at Sitel and
+decided then that I wanted it, and came back to it properly in 2025 with a
+seven-month programme taken around a full-time warehouse job.
+
+Life has not been a straight line, and I am not going to present it as one. But
+none of those years were spent away from this — they were spent affording it.
+
+What I have not had yet is someone willing to take the first chance on me. That
+is the only part missing.
+
+---
 
 ## On AI assistance
 
 This work was built with AI assistance, and that is stated rather than hidden.
 Every claim here is something I can reproduce and explain in an interview.
 
-The working relationship is adversarial by design. During the ISTQB rebuild I
-identified and defended **five defective task statements** written by the AI tutor,
-including one it initially defended before checking and conceding; one of those
-corrections moved a module assessment from a failing score to a passing one.
+The working relationship is adversarial by design. During the rebuild I
+identified and defended **five defective exercise statements** written by the AI
+tutor, including one it defended before checking and then conceded; one of those
+corrections moved an assessment from a failing score to a passing one.
+
 Verifying what a tool tells you, and holding your ground when the evidence is on
 your side, is the same skill the job asks for.

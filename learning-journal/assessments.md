@@ -1,7 +1,11 @@
 # Assessments
 
-Every score here was taken closed-book, under exam conditions, and written down
-whether it was good or not. The point of measuring is that it can come back bad.
+These are self-assessments. The papers were set by the AI tutor I study with, not
+by an exam board, and I sat them closed-book under exam conditions. They are not a
+credential — they are how I check whether something stuck, and they get written
+down whether they come back good or not.
+
+The ISTQB exam itself has not been taken yet.
 
 ← [back to the learning journal](./README.md)
 
@@ -12,6 +16,7 @@ whether it was good or not. The point of measuring is that it can come back bad.
 | | |
 |---|---|
 | **Date** | December 2026 |
+| **Set by** | the AI tutor, from the ISTQB syllabus |
 | **Format** | 45 marks · closed book · written answers, not multiple choice |
 | **Result** | **28.5 / 45 — 63%** |
 | **Baseline** | ~29%, measured before the structured review began |
@@ -58,9 +63,12 @@ than on a calendar date.
 
 ## What is not published here
 
-The practice papers themselves, the earlier diagnostic that prompted this review,
-and the working notes with every wrong query and wrong answer all exist, in a
-private archive. They are a record for me, not a credential for anyone else.
+The papers themselves, the early assessment that prompted this review, and the
+working notes with every wrong query and wrong answer all exist, in a private
+archive. They are a record for me, not a credential for anyone else.
 
-What is here is the outcome, the method, and the dates — enough to check, and
+What is here is the outcome, the method and the dates — enough to check, and
 enough to hold me to.
+
+**If you would rather test me than read a number, that is the better option and I
+would prefer it.**

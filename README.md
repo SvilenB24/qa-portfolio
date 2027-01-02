@@ -9,10 +9,15 @@ Every folder is a self-contained project with its own README.
 
 ## Where I am
 
-I have not worked in QA yet. Everything in this repository is work I produced while
-learning: a seven-month QA programme (October 2025 – May 2026), and self-directed
-study since. I hold a **BSc in Informatics** (University of Economics – Varna, 2021,
-240 ECTS) and I am preparing for **ISTQB Foundation Level**.
+I have not worked in QA yet — but I have not just arrived either.
+
+**BSc Informatics**, University of Economics – Varna, 2021, 240 ECTS. Examined
+certificates in programming and QA fundamentals in 2019 and 2023, taken around
+full-time work and paid for myself. A seven-month QA programme in 2025–26, taken
+around a warehouse job. Structured self-study since, measured rather than assumed.
+**ISTQB Foundation Level** in preparation.
+
+The full story, with dates, is in the **[learning journal](./learning-journal/README.md)**.
 
 I would rather you check this than take my word for it, so each project says what it
 demonstrates, how it was built, and what it does not cover. Where something is a
