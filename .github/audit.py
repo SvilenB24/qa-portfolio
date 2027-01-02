@@ -28,7 +28,7 @@ if not any('счупена връзка' in b for b in bad):
     ok.append('всички %d относителни връзки сочат към съществуващи файлове' % links)
 
 # ---------- 2. преброимите твърдения
-coll = os.path.join(ROOT, 'api-testing-postman/collections/dummyjson.postman_collection.json')
+coll = os.path.join(ROOT, 'testing/api-postman-ci/collections/dummyjson.postman_collection.json')
 d = json.load(io.open(coll, encoding='utf-8'))
 
 def count_requests(node):
@@ -43,7 +43,7 @@ reqs = count_requests(d)
 asserts = json.dumps(d).count('pm.test(')
 ok.append('dummyjson колекция: %d заявки · %d проверки' % (reqs, asserts))
 
-inv = os.path.join(ROOT, 'api-testing-inv-bg/API-inv.bg.postman_collection.json')
+inv = os.path.join(ROOT, 'testing/api-inv-bg/API-inv.bg.postman_collection.json')
 if os.path.exists(inv):
     d2 = json.load(io.open(inv, encoding='utf-8'))
     r2, a2 = count_requests(d2), json.dumps(d2).count('pm.test(')
@@ -54,14 +54,14 @@ if os.path.exists(inv):
         bad.append('README твърди %s заявки за inv.bg, а колекцията има %d' % (m.group(1), r2))
 
 # ---------- 3. баг репорти, тест кейсове, дефекти
-pdfs = len([f for f in os.listdir(os.path.join(ROOT, 'bug-reports-saucedemo/jira-exports'))
+pdfs = len([f for f in os.listdir(os.path.join(ROOT, 'testing/bug-reports/jira-exports'))
             if f.endswith('.pdf')])
 ok.append('баг репорти (PDF в jira-exports): %d' % pdfs)
 
-tc = read(os.path.join(ROOT, 'qa-test-design-demoqa/test-cases.md'))
+tc = read(os.path.join(ROOT, 'testing/test-design/test-cases.md'))
 n_tc = len(re.findall(r'^#+\s*TC-\d+|^\|\s*TC-\d+', tc, re.M))
 ok.append('тест кейсове в test-cases.md: %d' % n_tc)
-shots = len([f for f in os.listdir(os.path.join(ROOT, 'qa-test-design-demoqa/screenshots'))
+shots = len([f for f in os.listdir(os.path.join(ROOT, 'testing/test-design/screenshots'))
              if f.lower().endswith('.png')])
 ok.append('скрийншота като доказателство: %d' % shots)
 
@@ -89,7 +89,7 @@ if os.path.exists(wf):
     ok.append('CI workflow е в КОРЕНА — ще се изпълнява')
 else:
     bad.append('няма workflow в корена — CI няма да се изпълни')
-if os.path.exists(os.path.join(ROOT, 'api-testing-postman/.github')):
+if os.path.exists(os.path.join(ROOT, 'testing/api-postman-ci/.github')):
     bad.append('остана мъртъв .github в подпапка')
 
 # ---------- отчет

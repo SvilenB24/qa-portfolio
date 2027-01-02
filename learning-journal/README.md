@@ -100,6 +100,10 @@ with what the job market actually asks for that the course did not cover:
 **Playwright, TypeScript, API automation, CI.** Nine modules, ending in a real QA
 project rather than another exercise.
 
+The SQL module is written up as it closes: the patterns as
+[SQL for data validation](../sql/data-validation.md), the practice as
+[worked exercises](../sql/exercises.md).
+
 Every topic closes only on written production from scratch, and every recurring
 mistake gets a written check rather than another round of drilling — the same way
 a defect gets a regression test rather than a promise to be more careful.
@@ -109,7 +113,7 @@ a defect gets a regression test rather than a promise to be more careful.
 ```
 1  Testing fundamentals (ISTQB core)   ██████████  done
 2  ISTQB CTFL preparation              ██████████  done — exam pending, by choice
-3  SQL                                 ████░░░░░░  in progress
+3  SQL                                 █████████░  nearly done
 4  Java consolidation                  ░░░░░░░░░░
 5  Git & GitHub                        ░░░░░░░░░░
 6  Selenium + Java                     ░░░░░░░░░░
